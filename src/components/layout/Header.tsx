@@ -91,11 +91,11 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <a href="/portal" className="hidden min-h-11 items-center btn-glow rounded-full bg-accent-2 px-5 text-sm font-semibold text-white [--glow:var(--color-accent-2)] hover:brightness-110 dark:text-[#0b0d12] sm:inline-flex">
-            Client portal
-          </a>
           <a href="/book" data-magnetic className="hidden min-h-11 items-center btn-glow rounded-full bg-accent px-5 text-sm font-semibold text-white hover:brightness-110 sm:inline-flex">
             Book consultation
+          </a>
+          <a href="/portal" className="hidden min-h-11 items-center btn-glow rounded-full bg-accent-2 px-5 text-sm font-semibold text-white [--glow:var(--color-accent-2)] hover:brightness-110 dark:text-[#0b0d12] sm:inline-flex">
+            Client portal
           </a>
           <span aria-hidden className="mx-1 hidden h-6 w-px bg-line sm:block" />
           <ThemeToggle />

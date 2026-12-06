@@ -4,7 +4,6 @@ import { Prose } from '@/components/Prose';
 import { ButtonLink, Card, PageHero, Section, SectionHeading } from '@/components/ui';
 import { compliance, office } from '@/content/site';
 import { getTeam } from '@/lib/data';
-import { HowWeWork } from '../_sections/home/HowWeWork';
 import { WhyUs } from '../_sections/home/WhyUs';
 
 export const metadata: Metadata = { title: 'About us', description: 'Who we are, how we work, and how to verify our CICC licence.' };
@@ -55,7 +54,6 @@ export default async function AboutPage() {
         </Section>
       ) : null}
 
-      <HowWeWork pinned={false} />
       <WhyUs />
 
       {office.address ? (

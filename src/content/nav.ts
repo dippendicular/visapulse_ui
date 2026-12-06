@@ -11,7 +11,6 @@ export const mainNav: (NavGroup | NavLink)[] = [
     columns: [{ heading: 'Who we are', links: [
       { label: 'About Visa Pulse', href: '/about' },
       { label: 'Our consultant', href: '/about/consultant' },
-      { label: 'How we work', href: '/about#process' },
       { label: 'Contact', href: '/contact' },
     ] }],
   },

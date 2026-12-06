@@ -1,5 +1,4 @@
 'use client';
-import { BadgeCheck } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { HeroVideo } from '@/components/HeroVideo';
 import { ScrollCue } from '@/components/ScrollCue';
@@ -45,11 +44,8 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-20 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
       <div ref={bg} aria-hidden className="hero-glow absolute inset-0 -z-10 opacity-60 mix-blend-soft-light" />
       <Container wide>
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80 backdrop-blur">
-          <BadgeCheck size={16} className="text-accent" aria-hidden /> CICC-licensed immigration consultancy
-        </p>
         {/* SPEC-QUESTION: headline copy to be confirmed by client. */}
-        <h1 id="hero-title" ref={h1} className="mt-8 [text-shadow:0_2px_30px_rgb(0_0_0/0.45)] max-w-6xl text-balance text-(length:--text-display) tracking-tight">
+        <h1 id="hero-title" ref={h1} className="[text-shadow:0_2px_30px_rgb(0_0_0/0.45)] max-w-6xl text-balance text-(length:--text-display) tracking-tight">
           Your future, mapped with <em className="not-italic text-accent">precision.</em>
         </h1>
         <div ref={rest}>

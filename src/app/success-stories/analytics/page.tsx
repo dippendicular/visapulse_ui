@@ -23,8 +23,8 @@ export default function AnalyticsPage() {
       <Section tone="dark" labelledBy="charts-title">
         <SectionHeading id="charts-title" eyebrow="Breakdown" title="Files by program and year" />
         <div className="grid gap-6 lg:grid-cols-2 [&_figure]:text-fg">
-          <BarChart title="Files handled by program (demo)" data={filesByProgram} />
-          <BarChart title="Files handled per year (demo)" data={filesByYear} />
+          <BarChart title="Files handled by program (illustrative)" data={filesByProgram} />
+          <BarChart title="Files handled per year (illustrative)" data={filesByYear} />
         </div>
         <p className="mt-6 text-sm text-band-fg/70">Approval decisions are made solely by government authorities. Past outcomes don’t predict future results.</p>
       </Section>

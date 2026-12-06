@@ -1,22 +1,19 @@
 import type { Tone } from '@/components/ImageSlot';
 import type { GoalId } from './goals';
 
-/**
- * Card images. Put licensed photos in public/assets/images/ and set `src`.
- * TODO_CLIENT: supply licensed photography for programs and goals.
- */
+/** Generated editorial images for the home page cards. */
 export const programImages: Record<string, { src: string; tone: Tone }> = {
-  'express-entry': { src: '', tone: 'red' },
-  'provincial-nominee-program': { src: '', tone: 'navy' },
-  'study-permit': { src: '', tone: 'amber' },
-  'visitor-visa': { src: '', tone: 'sky' },
-  'super-visa': { src: '', tone: 'stone' },
-  'work-permit': { src: '', tone: 'green' },
-  'spousal-sponsorship': { src: '', tone: 'red' },
-  'parent-sponsorship': { src: '', tone: 'amber' },
+  'express-entry': { src: '/assets/images/program-express.webp', tone: 'red' },
+  'provincial-nominee-program': { src: '/assets/images/program-pnp.webp', tone: 'navy' },
+  'study-permit': { src: '/assets/images/program-study.webp', tone: 'amber' },
+  'visitor-visa': { src: '/assets/images/program-visitor.webp', tone: 'sky' },
+  'super-visa': { src: '/assets/images/program-super.webp', tone: 'stone' },
+  'work-permit': { src: '/assets/images/program-work.webp', tone: 'green' },
+  'spousal-sponsorship': { src: '/assets/images/program-spouse.webp', tone: 'red' },
+  'parent-sponsorship': { src: '/assets/images/program-parent.webp', tone: 'amber' },
 };
 
 export const goalImages: Record<GoalId, { src: string; tone: Tone }> = {
-  study: { src: '', tone: 'amber' }, work: { src: '', tone: 'navy' }, pr: { src: '', tone: 'red' }, family: { src: '', tone: 'green' },
-  visit: { src: '', tone: 'sky' }, business: { src: '', tone: 'stone' }, refusal: { src: '', tone: 'navy' },
+  study: { src: '/assets/images/student-campus.webp', tone: 'amber' }, work: { src: '/assets/images/goal-work.webp', tone: 'navy' }, pr: { src: '/assets/images/goal-pr.webp', tone: 'red' }, family: { src: '/assets/images/goal-family.webp', tone: 'green' },
+  visit: { src: '/assets/images/goal-visit.webp', tone: 'sky' }, business: { src: '/assets/images/goal-business.webp', tone: 'stone' }, refusal: { src: '/assets/images/goal-refusal.webp', tone: 'navy' },
 };

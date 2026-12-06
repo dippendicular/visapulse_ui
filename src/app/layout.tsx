@@ -13,6 +13,7 @@ import { footerColumns } from '@/content/nav';
 import { compliance, office, siteName, siteUrl } from '@/content/site';
 import { themeScript } from '@/components/theme/theme-script';
 import { SectionNav } from '@/components/layout/SectionNav';
+import { PageLoader } from '@/components/PageLoader';
 import './globals.css';
 
 const display = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-jakarta', display: 'swap' });
@@ -33,8 +34,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var root=document.documentElement;root.classList.add('page-loading');var done=function(){root.classList.remove('page-loading')};if(document.readyState==='complete')done();else window.addEventListener('load',done,{once:true});setTimeout(done,4000)})()` }} />
       </head>
       <body className="grain">
+        <PageLoader initial />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-surface focus:p-3 focus:text-fg">Skip to content</a>
         <Providers>
           <Header />

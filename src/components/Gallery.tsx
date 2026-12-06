@@ -8,6 +8,7 @@ export interface GalleryItem {
   src: string;
   alt: string;
   caption: string;
+  description?: string;
   credit?: string;
   tall?: boolean;
   /** Placeholder tint when there is no photo yet. */
@@ -30,7 +31,7 @@ function Tile({ item }: { item: GalleryItem }) {
 }
 
 /** Masonry gallery with an accessible lightbox (Esc closes, ←/→ navigate, focus returns). */
-export function Gallery({ items, label }: { items: GalleryItem[]; label: string }) {
+export function Gallery({ items, label, uniform = false }: { items: GalleryItem[]; label: string; uniform?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
   const close = useCallback(() => { setOpen(null); opener?.focus(); }, [opener]);
@@ -51,13 +52,13 @@ export function Gallery({ items, label }: { items: GalleryItem[]; label: string 
   const current = open === null ? null : items[open];
   return (
     <>
-      <ul aria-label={label} className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+      <ul aria-label={label} className={cn(uniform ? 'grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3' : 'columns-1 gap-5 sm:columns-2 lg:columns-3')}>
         {items.map((it, i) => (
-          <li key={`${it.caption}-${i}`} className="mb-5 break-inside-avoid">
+          <li key={`${it.caption}-${i}`} className={cn('break-inside-avoid', !uniform && 'mb-5')}>
             <button
               type="button"
               onClick={(e) => { setOpener(e.currentTarget); setOpen(i); }}
-              className={cn('group relative block w-full overflow-hidden rounded-(--radius-card) border border-line bg-card text-left', it.tall ? 'aspect-[3/4]' : 'aspect-[4/3]')}
+              className={cn('group relative block w-full overflow-hidden rounded-(--radius-card) border border-line bg-card text-left', uniform ? 'aspect-[16/10]' : it.tall ? 'aspect-[3/4]' : 'aspect-[4/3]')}
               aria-label={`Open: ${it.caption}`}
             >
               <Tile item={it} />
@@ -65,6 +66,7 @@ export function Gallery({ items, label }: { items: GalleryItem[]; label: string 
                 {it.caption}{!it.src ? <span className="mt-0.5 block text-xs font-normal text-white/70">Photo coming soon</span> : null}
               </span>
             </button>
+            {it.description ? <p className="mt-3 text-sm leading-7 text-muted">{it.description}</p> : null}
           </li>
         ))}
       </ul>

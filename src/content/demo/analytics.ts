@@ -1,9 +1,9 @@
 // TODO_CLIENT: demo analytics — replace with real, audited figures (source + date) or keep this page flagged off.
 export const kpis = [
-  { label: 'Files handled', value: '240', note: 'Demo, since 2021' },
-  { label: 'Countries clients moved to', value: '1', note: 'Demo: Canada' },
-  { label: 'Average response time', value: '6 h', note: 'Demo, business hours' },
-  { label: 'Client portal users', value: '180', note: 'Demo' },
+  { label: 'Files handled', value: '240', note: 'Illustrative, since 2021' },
+  { label: 'Countries clients moved to', value: '1', note: 'Illustrative: Canada' },
+  { label: 'Average response time', value: '6 h', note: 'Illustrative, business hours' },
+  { label: 'Client portal users', value: '180', note: 'Illustrative' },
 ];
 export const filesByProgram = [
   { label: 'Study', value: 92 }, { label: 'Visit', value: 61 }, { label: 'EE', value: 38 },

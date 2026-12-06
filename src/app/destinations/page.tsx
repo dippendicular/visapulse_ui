@@ -9,6 +9,14 @@ import { DestinationCompare } from '../_sections/home/DataSections';
 export const metadata: Metadata = { title: 'Destinations', description: 'Study, work and settle abroad: Canada, Australia, the UK, the USA, New Zealand and Ireland at a glance.' };
 
 const tones: Tone[] = ['red', 'amber', 'navy', 'sky', 'green', 'stone'];
+const destinationPhotos: Record<string, string> = {
+  canada: '/assets/images/destination-canada.webp',
+  australia: '/assets/images/destination-australia.webp',
+  uk: '/assets/images/destination-uk.webp',
+  usa: '/assets/images/destination-usa.webp',
+  'new-zealand': '/assets/images/destination-new-zealand.webp',
+  ireland: '/assets/images/destination-ireland.webp',
+};
 
 export default function DestinationsPage() {
   return (
@@ -21,7 +29,7 @@ export default function DestinationsPage() {
             const linked = d.href !== '/destinations';
             const inner = (
               <>
-                <div className="aspect-[16/9] overflow-hidden"><ImageSlot alt={d.name} tone={tones[i % tones.length]} /></div>
+                <div className="aspect-[16/9] overflow-hidden"><ImageSlot src={destinationPhotos[d.slug]} alt={d.name} tone={tones[i % tones.length]} /></div>
                 <div className="p-6">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-2xl">{d.name}</h3>
