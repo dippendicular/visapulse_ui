@@ -1,0 +1,41 @@
+name: ui CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 11 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - name: Link check + E2E (mid-range Android profile)
+        run: |
+          pnpm start &
+          npx wait-on http://localhost:3000
+          pnpm check:links
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
+      - name: Lighthouse CI (mobile)
+        # SPEC-QUESTION: make blocking once Phase 1 pages exist (DoD: mobile ≥ 90/100/100).
+        run: npx @lhci/cli@0.14 autorun --collect.url=http://localhost:3000/ || true
+      - name: Docker image builds
+        run: docker build -t visapulse-ui .
+  storybook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 11 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build-storybook
+      - uses: actions/upload-artifact@v4
+        with: { name: storybook, path: storybook-static }

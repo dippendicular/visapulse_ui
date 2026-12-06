@@ -1,0 +1,29 @@
+/* Design tokens (docs/02-design-system.md). Tailwind v4 @theme.
+   Colors are defaults — swap accent once client brand is final (TODO_CLIENT: brand colors). */
+@theme {
+  --color-ink: #0b0d12;
+  --color-paper: #f7f5f0;
+  --color-accent: #c8102e;
+  --color-accent-2: #1f4fff;
+  --color-muted: #5f6570; /* darkened from #6B7280 to hold 4.5:1 on paper */
+  --color-line: #e5e3dc;
+
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(40px, 7vw, 112px);
+
+  --radius-input: 4px;
+  --radius-card: 12px;
+  --radius-panel: 24px;
+
+  --container-site: 1280px;
+  --container-wide: 1440px;
+
+  --ease-default: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
+  --ease-hero: cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+}
+
+:root {
+  --section-py: clamp(64px, 10vw, 160px);
+}

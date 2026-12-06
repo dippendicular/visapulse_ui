@@ -1,0 +1,15 @@
+export const glossary = [
+  { term: 'CRS', name: 'Comprehensive Ranking System', def: 'The points system used to rank Express Entry candidates. Higher-ranked candidates are invited to apply for permanent residence.' },
+  { term: 'ITA', name: 'Invitation to Apply', def: 'An invitation issued in an Express Entry draw to apply for permanent residence.' },
+  { term: 'CLB', name: 'Canadian Language Benchmark', def: 'The national standard used to describe English ability; test scores (IELTS, CELPIP, PTE) are converted to CLB levels.' },
+  { term: 'NCLC', name: 'Niveaux de compétence linguistique canadiens', def: 'The French-language equivalent of CLB.' },
+  { term: 'LMIA', name: 'Labour Market Impact Assessment', def: 'A document an employer may need to hire a foreign worker, showing no Canadian worker is available for the job.' },
+  { term: 'NOC', name: 'National Occupational Classification', def: 'Canada’s system for classifying occupations, used to determine eligibility for many programs.' },
+  { term: 'DLI', name: 'Designated Learning Institution', def: 'A school approved by a provincial or territorial government to host international students.' },
+  { term: 'PGWP', name: 'Post-Graduation Work Permit', def: 'An open work permit for eligible graduates of Canadian institutions.' },
+  { term: 'PNP', name: 'Provincial Nominee Program', def: 'Programs through which provinces and territories nominate people for permanent residence.' },
+  { term: 'ECA', name: 'Educational Credential Assessment', def: 'A report verifying that a foreign degree or diploma is valid and equal to a Canadian one.' },
+  { term: 'GCMS notes', name: 'Global Case Management System notes', def: 'The officer’s notes on your file, obtainable through an access-to-information request.' },
+  { term: 'PR', name: 'Permanent Resident', def: 'A person who has been given permanent resident status but is not a Canadian citizen.' },
+  { term: 'RCIC', name: 'Regulated Canadian Immigration Consultant', def: 'A consultant licensed by the College of Immigration and Citizenship Consultants (CICC).' },
+] as const;

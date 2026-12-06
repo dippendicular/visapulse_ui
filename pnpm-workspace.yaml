@@ -1,0 +1,7 @@
+# pnpm 11 blocks dependency install scripts unless listed here.
+allowBuilds:
+  esbuild: true        # native binary (Storybook/Vite, vitest)
+  sharp: true          # next/image optimisation
+  '@sentry/cli': true
+  unrs-resolver: true
+  core-js: false       # postinstall only prints a banner

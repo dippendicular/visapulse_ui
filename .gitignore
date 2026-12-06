@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+storybook-static/
+playwright-report/
+test-results/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+
+# Agent / editor
+.agent/
+.claude/
+CLAUDE.local.md
+.vscode/
+.manual_instruction/
+.idea/
+.DS_Store
+Thumbs.db
