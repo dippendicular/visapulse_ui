@@ -5,7 +5,7 @@ import { Sparkline } from '@/components/Sparkline';
 import {
   getCompare, getDraws, getFeaturedUniversities, getFees, getInDemandJobs, getLatestArticles, getProcessingTimes, getTeam,
 } from '@/lib/data';
-import { formatBdt, formatDate } from '@/lib/format';
+import { formatDate, formatMoney } from '@/lib/format';
 
 // Each section renders nothing when cms has no data — never placeholders (CLAUDE.md rule 1).
 
@@ -49,8 +49,8 @@ export async function ProcessingTimes() {
   const data = await getProcessingTimes();
   if (!data?.countries.length) return null;
   return (
-    <Section tone="dark" labelledBy="pt-title">
-      <SectionHeading id="pt-title" eyebrow="Processing times" title="Current published processing times" />
+    <Section tone="dark" labelledBy="processing-times-title">
+      <SectionHeading id="processing-times-title" eyebrow="Processing times" title="Current published processing times" />
       {data.countries.map((c) => (
         <div key={c.country} className="mb-10">
           <h3 className="font-sans text-lg font-medium">{c.country}</h3>
@@ -58,7 +58,7 @@ export async function ProcessingTimes() {
             {c.items.map((it) => {
               const Icon = trendIcon[it.trend];
               return (
-                <li key={it.visaType} className="flex items-center justify-between rounded-(--radius-card) border border-white/15 p-4">
+                <li key={it.visaType} className="flex items-center justify-between rounded-(--radius-card) border border-band-fg/15 p-4">
                   <span className="text-sm">{it.visaType}</span>
                   <span className="flex items-center gap-2 font-medium tabular-nums">{it.time}<Icon size={16} aria-label={trendLabel[it.trend]} /></span>
                 </li>
@@ -67,7 +67,7 @@ export async function ProcessingTimes() {
           </ul>
         </div>
       ))}
-      <div className="[&_*]:text-white/70"><SourceNote source={data.source} lastVerified={data.lastVerified} /></div>
+      <div className="[&_*]:text-band-fg/70"><SourceNote source={data.source} lastVerified={data.lastVerified} /></div>
     </Section>
   );
 }
@@ -99,15 +99,15 @@ export async function UniversitiesCarousel() {
   const unis = await getFeaturedUniversities();
   if (!unis) return null;
   return (
-    <Section labelledBy="unis-title">
-      <SectionHeading id="unis-title" eyebrow="Study" title="Featured universities" />
+    <Section labelledBy="universities-title">
+      <SectionHeading id="universities-title" eyebrow="Study" title="Featured universities" />
       <Carousel label="Featured universities">
         {unis.map((u) => (
           <Card key={u.slug}>
             <p className="text-xs uppercase tracking-[0.15em] text-muted">{u.city}</p>
             <h3 className="mt-2 font-sans text-lg font-medium">{u.name}</h3>
             <dl className="mt-4 space-y-1 text-sm">
-              <div className="flex justify-between gap-4"><dt className="text-muted">Tuition</dt><dd>{u.tuitionLocal} ({u.tuitionBdt})</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-muted">Tuition</dt><dd>{u.tuitionLocal}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-muted">Next intake</dt><dd>{u.nextIntake}</dd></div>
             </dl>
             {u.pgwpEligible ? <p className="mt-4 inline-block rounded-full bg-accent-2/10 px-3 py-1 text-xs text-accent-2">PGWP eligible</p> : null}
@@ -123,15 +123,15 @@ export async function InDemandJobs() {
   const jobs = await getInDemandJobs();
   if (!jobs) return null;
   return (
-    <Section tone="dark" labelledBy="jobs-title">
-      <SectionHeading id="jobs-title" eyebrow="Work" title="In-demand occupations" />
-      <ul className="grid gap-3 md:grid-cols-2">
+    <Section tone="dark" labelledBy="in-demand-jobs-title">
+      <SectionHeading id="in-demand-jobs-title" eyebrow="Work" title="In-demand occupations" />
+      <ul data-reveal-group className="grid gap-3 md:grid-cols-2">
         {jobs.map((j) => (
-          <li key={`${j.country}-${j.code}`} className="rounded-(--radius-card) border border-white/15 p-5">
-            <p className="text-xs text-white/60">{j.country} · {j.code}</p>
+          <li key={`${j.country}-${j.code}`} className="rounded-(--radius-card) border border-band-fg/15 p-5">
+            <p className="text-xs text-band-fg/60">{j.country} · {j.code}</p>
             <p className="mt-1 font-medium">{j.title}{j.shortage ? <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-xs">Shortage</span> : null}</p>
-            <p className="mt-1 text-sm text-white/75">Median salary: {j.medianSalary}</p>
-            <div className="[&_*]:text-white/60"><SourceNote source={j.source} lastVerified={j.lastVerified} /></div>
+            <p className="mt-1 text-sm text-band-fg/75">Median salary: {j.medianSalary}</p>
+            <div className="[&_*]:text-band-fg/60"><SourceNote source={j.source} lastVerified={j.lastVerified} /></div>
           </li>
         ))}
       </ul>
@@ -145,13 +145,13 @@ export async function FeePackages() {
   return (
     <Section labelledBy="fees-title">
       <SectionHeading id="fees-title" eyebrow="Fees" title="Fixed-fee packages" />
-      <ul className="grid gap-5 lg:grid-cols-3">
+      <ul data-reveal-group className="grid gap-5 lg:grid-cols-3">
         {data.packages.map((p) => (
           <li key={p.id}>
             <Card className="flex flex-col">
               <h3 className="font-sans text-xl font-medium">{p.name}</h3>
               <p className="mt-2 text-sm text-muted">{p.summary}</p>
-              <p className="mt-6 text-3xl">From {formatBdt(p.startingPriceBdt)}</p>
+              <p className="mt-6 text-3xl">From {formatMoney(p.startingPrice, data.currency)}</p>
               <ul className="mt-6 flex-1 space-y-2 text-sm">{p.inclusions.map((i) => <li key={i}>✓ {i}</li>)}</ul>
               <ButtonLink href={p.href} variant="secondary" className="mt-8">Choose {p.name}</ButtonLink>
             </Card>
@@ -190,9 +190,9 @@ export async function ResourcesPreview() {
   const articles = await getLatestArticles();
   if (!articles) return null;
   return (
-    <Section labelledBy="res-title">
-      <SectionHeading id="res-title" eyebrow="Resources" title="Latest guides and news" />
-      <ul className="grid gap-5 md:grid-cols-3">
+    <Section labelledBy="resources-title">
+      <SectionHeading id="resources-title" eyebrow="Resources" title="Latest guides and news" />
+      <ul data-reveal-group className="grid gap-5 md:grid-cols-3">
         {articles.map((a) => (
           <li key={a.slug}>
             <Card href={`/resources/${a.kind === 'guide' ? 'guides' : 'news'}/${a.slug}`}>

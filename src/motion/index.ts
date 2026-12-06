@@ -1,4 +1,5 @@
 export { MotionProvider, useLenis } from './MotionProvider';
+export { PageEnhancer } from './PageEnhancer';
 export { useReveal, type RevealOptions } from './useReveal';
 export { useTilt } from './useTilt';
 export { useTyped } from './useTyped';

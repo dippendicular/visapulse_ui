@@ -9,8 +9,8 @@ export default function ThankYouPage() {
   return (
     <>
       <PageHero eyebrow="Received" title="Thank you — we’ve got your message" lead="A licensed consultant will review your details and reply." />
-      <Section labelledBy="next">
-        <h2 id="next" className="text-3xl">What happens next</h2>
+      <Section labelledBy="next-steps-title">
+        <h2 id="next-steps-title" className="text-3xl">What happens next</h2>
         <ol className="mt-6 list-decimal space-y-3 pl-6">
           <li>We review your details.</li>
           <li>We contact you to arrange a consultation.</li>

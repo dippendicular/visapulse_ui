@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { ABILITIES, EDUCATION, EDUCATION_LABELS, type Clb4, type Education } from '@/calc';
 
-export const inputCls = 'mt-2 block min-h-12 w-full rounded-(--radius-input) border border-line bg-white px-4 text-ink';
+export const inputCls = 'mt-2 block min-h-12 w-full rounded-(--radius-input) border border-line bg-card px-4 text-fg';
 
 export function Field({ label, help, children }: { label: string; help?: string; children: ReactNode }) {
   return (

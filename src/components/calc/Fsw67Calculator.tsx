@@ -35,7 +35,7 @@ export function Fsw67Calculator() {
         </fieldset>
       </form>
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-(--radius-panel) border border-line bg-white p-8" aria-live="polite">
+        <div className="rounded-(--radius-panel) border border-line bg-card p-8" aria-live="polite">
           <ScoreDial total={r.total} max={100} label={`Pass mark: ${rules.rules.passMark}`} />
           <p className={`mt-4 text-center text-lg font-medium ${r.eligible ? 'text-accent-2' : 'text-accent'}`}>{r.eligible ? 'Likely meets the FSW grid' : 'Does not meet the FSW grid yet'}</p>
           {r.reasons?.length ? <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul> : null}

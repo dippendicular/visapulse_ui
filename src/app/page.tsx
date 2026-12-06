@@ -5,6 +5,7 @@ import { generalFaqs } from '@/content/faqs';
 import { compliance, siteName, siteUrl } from '@/content/site';
 import { Announcement } from './_sections/home/announcement';
 import { CostOfLiving } from './_sections/home/CostOfLiving';
+import { ExploreWorld } from './_sections/home/ExploreWorld';
 import {
   DestinationCompare, DrawTracker, FeePackages, InDemandJobs, ProcessingTimes, ResourcesPreview, TeamPreview, UniversitiesCarousel,
 } from './_sections/home/DataSections';
@@ -12,7 +13,7 @@ import { GoalSelector } from './_sections/home/GoalSelector';
 import { Hero } from './_sections/home/Hero';
 import { HowWeWork } from './_sections/home/HowWeWork';
 import { PopularPrograms } from './_sections/home/PopularPrograms';
-import { ToolsTeaser } from './_sections/home/ToolsTeaser';
+import { ProgramsMarquee } from './_sections/home/ProgramsMarquee';
 import { TrustStrip } from './_sections/home/TrustStrip';
 import { WhyUs } from './_sections/home/WhyUs';
 
@@ -25,9 +26,10 @@ export default function HomePage() {
     <>
       <Announcement />
       <Hero />
+      <ProgramsMarquee />
       <TrustStrip />
       <GoalSelector />
-      <ToolsTeaser />
+      <ExploreWorld />
       <DestinationCompare />
       <PopularPrograms />
       <HowWeWork />

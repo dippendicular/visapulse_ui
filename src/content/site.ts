@@ -16,7 +16,7 @@ export const compliance: ComplianceInfo = {
 
 export const contact = {
   whatsapp: '', // TODO_CLIENT: WhatsApp number in international format, digits only (e.g. 8801XXXXXXXXX)
-  phone: '', // TODO_CLIENT: office phone, e.g. +880 2 XXXXXXX
+  phone: '', // TODO_CLIENT: office phone in international format
   email: '', // TODO_CLIENT: public enquiries email
   responseTime: '', // TODO_CLIENT: committed response time, e.g. "within 1 business day"
 };
@@ -33,3 +33,16 @@ export const whatsappHref = (text = 'Hello Visa Pulse, I would like to discuss m
   contact.whatsapp ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}` : null;
 export const phoneHref = () => (contact.phone ? `tel:${contact.phone.replace(/\s+/g, '')}` : null);
 export const emailHref = () => (contact.email ? `mailto:${contact.email}` : null);
+
+/** Social profiles. Empty = shown as "coming soon" (not a link). TODO_CLIENT: fill in real profile URLs. */
+export const social: { id: 'facebook' | 'linkedin' | 'youtube' | 'instagram' | 'discord' | 'pinterest'; label: string; url: string }[] = [
+  { id: 'facebook', label: 'Facebook', url: '' },
+  { id: 'linkedin', label: 'LinkedIn', url: '' },
+  { id: 'youtube', label: 'YouTube', url: '' },
+  { id: 'instagram', label: 'Instagram', url: '' },
+  { id: 'discord', label: 'Discord', url: '' },
+  { id: 'pinterest', label: 'Pinterest', url: '' },
+];
+
+/** Currency used to show our own fees. TODO_CLIENT: confirm (e.g. USD for an international audience). */
+export const pricingCurrency = 'USD';

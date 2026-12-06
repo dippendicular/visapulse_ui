@@ -9,8 +9,8 @@ export default function ToolsPage() {
   return (
     <>
       <PageHero eyebrow="Tools" title="Check where you stand" lead="Free calculators based on the official rules, each showing the date its rules took effect." />
-      <Section labelledBy="tools-list">
-        <h2 id="tools-list" className="sr-only">Calculators</h2>
+      <Section labelledBy="calculators-title">
+        <h2 id="calculators-title" className="sr-only">Calculators</h2>
         <Callout>Results are estimates only; final eligibility is decided by the government authority. More calculators are on the way.</Callout>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {calculators.map((c) => (

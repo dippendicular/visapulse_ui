@@ -12,13 +12,13 @@ export default function BookPage() {
   return (
     <>
       <PageHero eyebrow="Book" title="Book a consultation" lead="Choose a time that suits you. You’ll receive a confirmation with next steps." />
-      <Section labelledBy="book-form">
+      <Section labelledBy="booking-title">
         {CAL_LINK ? (
           <iframe title="Booking calendar" src={`https://cal.com/${CAL_LINK}?embed=true`} className="h-[720px] w-full rounded-(--radius-card) border border-line" loading="lazy" />
         ) : (
           <>
             <Callout>Online booking is coming soon. Send your details and we’ll confirm a time with you.</Callout>
-            <h2 id="book-form" className="mb-8 mt-12 text-3xl">Request a consultation</h2>
+            <h2 id="booking-title" className="mb-8 mt-12 text-3xl">Request a consultation</h2>
             <Suspense><LeadForm formType="booking" sourcePage="/book" /></Suspense>
           </>
         )}

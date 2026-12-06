@@ -8,7 +8,7 @@ import { servicesByGoal } from '@/content/services';
 import { HowWeWork } from '../_sections/home/HowWeWork';
 import { FeePackages } from '../_sections/home/DataSections';
 
-export const metadata: Metadata = { title: 'Immigration services', description: 'Canada study, work, PR, family, visit, business and refusal services from a CICC-licensed consultant in Dhaka.' };
+export const metadata: Metadata = { title: 'Immigration services', description: 'Canada study, work, PR, family, visit, business and refusal services from a CICC-licensed consultant.' };
 
 export default function ServicesPage() {
   return (
@@ -22,7 +22,7 @@ export default function ServicesPage() {
         return (
           <Section key={g.id} id={g.id} labelledBy={`goal-${g.id}`}>
             <SectionHeading id={`goal-${g.id}`} title={g.label} lead={g.description} />
-            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ul data-reveal-group className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {items.map((s) => (
                 <li key={s.slug}>
                   <Card href={`/services/${s.slug}`}>

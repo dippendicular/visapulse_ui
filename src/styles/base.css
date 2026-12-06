@@ -1,9 +1,18 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/* `dark:` follows the chosen theme, not just the OS setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @layer base {
-  html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+  html { background: var(--color-surface); color: var(--color-fg); font-family: var(--font-sans); }
   body { line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+  h3 { letter-spacing: -0.015em; font-weight: 600; }
   :focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 3px; }
+  /* Land below the fixed header when jumping to #section. */
+  main [id] { scroll-margin-top: 96px; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.theme-anim, html.theme-anim * { transition: background-color 0.3s, color 0.3s, border-color 0.3s !important; }
+  }
 }

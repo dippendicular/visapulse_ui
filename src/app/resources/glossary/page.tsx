@@ -9,8 +9,8 @@ export default function GlossaryPage() {
   return (
     <>
       <PageHero eyebrow="Resources" title="Glossary" lead="Common immigration terms in plain English." />
-      <Section labelledBy="terms">
-        <h2 id="terms" className="sr-only">Terms</h2>
+      <Section labelledBy="terms-title">
+        <h2 id="terms-title" className="sr-only">Terms</h2>
         <dl className="divide-y divide-line border-y border-line">
           {glossary.map((g) => (
             <div key={g.term} id={g.term.toLowerCase().replace(/\s+/g, '-')} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr]">

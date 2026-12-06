@@ -3,7 +3,7 @@ import { LegalPage } from '@/components/LegalPage';
 
 export const metadata: Metadata = { title: 'Privacy policy' };
 
-// TODO_CLIENT: legal review of this draft (docs/12: align with Bangladesh data protection framework).
+// TODO_CLIENT: legal review of this draft (docs/12: align with the data protection laws of the countries we serve, including Bangladesh (office) and Canada).
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" lead="How we collect, use and protect your personal information.">

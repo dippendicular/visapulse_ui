@@ -27,8 +27,8 @@ export interface DrawsResponse extends Sourced { draws: Draw[]; cutoffHistory: {
 export interface ProcessingTime { visaType: string; time: string; trend: 'up' | 'down' | 'flat' }
 export interface ProcessingTimesResponse extends Sourced { countries: { country: string; items: ProcessingTime[] }[] }
 
-export interface FeePackage { id: string; name: string; summary: string; startingPriceBdt: number; inclusions: string[]; href: string }
-export interface FeesResponse { packages: FeePackage[]; consultations: { id: string; name: string; durationMin: number; priceBdt: number; includes: string[] }[]; refundPolicyUrl?: string }
+export interface FeePackage { id: string; name: string; summary: string; startingPrice: number; inclusions: string[]; href: string }
+export interface FeesResponse { currency: string; packages: FeePackage[]; consultations: { id: string; name: string; durationMin: number; price: number; includes: string[] }[]; refundPolicyUrl?: string }
 
 export interface GovFee extends Sourced { program: string; label: string; amount: number; currency: string }
 
@@ -37,13 +37,14 @@ export interface CompareResponse { countries: string[]; rows: CompareRow[] }
 
 export interface CostOfLivingCity extends Sourced {
   city: string;
-  fxRate: number; // BDT per local unit
+  fxRate: number; // display-currency units per one local-currency unit
   currency: string;
   profiles: Record<'student' | 'single' | 'family', { rent: number; food: number; transport: number; utilities: number }>;
 }
-export interface CostOfLivingResponse { dhaka: CostOfLivingCity; cities: CostOfLivingCity[] }
+/** `cities[]` are compared with each other; the visitor picks their "from" and "to" city. */
+export interface CostOfLivingResponse { displayCurrency: string; cities: CostOfLivingCity[] }
 
-export interface University extends Sourced { slug: string; name: string; city: string; country: string; tuitionLocal: string; tuitionBdt: string; nextIntake: string; pgwpEligible: boolean }
+export interface University extends Sourced { slug: string; name: string; city: string; country: string; tuitionLocal: string; nextIntake: string; pgwpEligible: boolean }
 export interface Occupation extends Sourced { code: string; title: string; country: string; medianSalary: string; shortage: boolean }
 
 export interface Announcement { id: string; text: string; href: string }

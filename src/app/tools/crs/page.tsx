@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <>
       <PageHero eyebrow="Tools" title="Express Entry CRS calculator" lead="Estimate your Comprehensive Ranking System score for Express Entry and see how to improve it." />
-      <Section labelledBy="calc"><h2 id="calc" className="sr-only">Calculator</h2><CrsCalculator /></Section>
-      <Section labelledBy="method"><h2 id="method" className="mb-6 text-3xl">Methodology</h2><Methodology rules={registry.getRuleSet('ca-crs')} /></Section>
+      <Section labelledBy="calculator-title"><h2 id="calculator-title" className="sr-only">Calculator</h2><CrsCalculator /></Section>
+      <Section labelledBy="methodology-title"><h2 id="methodology-title" className="mb-6 text-3xl">Methodology</h2><Methodology rules={registry.getRuleSet('ca-crs')} /></Section>
       <CtaBand title="Want a professional assessment?" />
     </>
   );

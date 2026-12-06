@@ -9,7 +9,7 @@ export function MobileActionBar() {
     { href: '/book', label: 'Book', Icon: CalendarDays },
   ].filter((i): i is { href: string; label: string; Icon: typeof Phone } => Boolean(i.href));
   return (
-    <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur md:hidden">
+    <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur md:hidden">
       <ul className="flex">
         {items.map(({ href, label, Icon }) => (
           <li key={label} className="flex-1">

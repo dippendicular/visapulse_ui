@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <>
       <PageHero eyebrow="Tools" title="FSW 67-point calculator" lead="Check whether you meet the Federal Skilled Worker 67-point selection grid." />
-      <Section labelledBy="calc"><h2 id="calc" className="sr-only">Calculator</h2><Fsw67Calculator /></Section>
-      <Section labelledBy="method"><h2 id="method" className="mb-6 text-3xl">Methodology</h2><Methodology rules={registry.getRuleSet('ca-fsw67')} /></Section>
+      <Section labelledBy="calculator-title"><h2 id="calculator-title" className="sr-only">Calculator</h2><Fsw67Calculator /></Section>
+      <Section labelledBy="methodology-title"><h2 id="methodology-title" className="mb-6 text-3xl">Methodology</h2><Methodology rules={registry.getRuleSet('ca-fsw67')} /></Section>
       <CtaBand title="Want a professional assessment?" />
     </>
   );

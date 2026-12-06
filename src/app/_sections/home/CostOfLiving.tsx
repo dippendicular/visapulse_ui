@@ -3,6 +3,6 @@ import { CostOfLivingSlider } from './CostOfLivingSlider';
 
 export async function CostOfLiving() {
   const data = await getCostOfLiving();
-  if (!data?.cities.length) return null;
+  if (!data || data.cities.length < 2) return null;
   return <CostOfLivingSlider data={data} />;
 }

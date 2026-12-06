@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <>
       <PageHero eyebrow="Tools" title="Language score to CLB converter" lead="Convert IELTS General Training and CELPIP scores to Canadian Language Benchmark levels." />
-      <Section labelledBy="calc"><h2 id="calc" className="sr-only">Calculator</h2><ClbConverter /></Section>
-      <Section labelledBy="method"><h2 id="method" className="mb-6 text-3xl">Methodology</h2><Methodology rules={registry.getRuleSet('lang-convert')} /></Section>
+      <Section labelledBy="calculator-title"><h2 id="calculator-title" className="sr-only">Calculator</h2><ClbConverter /></Section>
+      <Section labelledBy="methodology-title"><h2 id="methodology-title" className="mb-6 text-3xl">Methodology</h2><Methodology rules={registry.getRuleSet('lang-convert')} /></Section>
       <CtaBand title="Want a professional assessment?" />
     </>
   );

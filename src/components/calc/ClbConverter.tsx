@@ -29,7 +29,7 @@ export function ClbConverter() {
           ))}
         </div>
       </form>
-      <div className="rounded-(--radius-panel) border border-line bg-white p-8" aria-live="polite">
+      <div className="rounded-(--radius-panel) border border-line bg-card p-8" aria-live="polite">
         <h2 className="font-sans text-lg font-medium">Your CLB levels</h2>
         <dl className="mt-6 grid grid-cols-2 gap-6">
           {ABILITIES.map((a) => (

@@ -1,18 +1,95 @@
 @import '../styles/base.css';
 
-:root { --font-display: var(--font-fraunces), ui-serif, Georgia, serif; --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
+:root { --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif; --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
 
-/* Abstract hero background until licensed photography arrives. Slow drift = "Ken Burns" stand-in. */
+/* ---------- Hero background: two soft glows that follow the pointer (vars set by Hero.tsx) ---------- */
 .hero-bg {
+  --gx: 75%; --gy: 20%;
   background:
-    radial-gradient(60% 50% at 80% 20%, color-mix(in oklab, var(--color-accent) 45%, transparent), transparent 70%),
-    radial-gradient(50% 60% at 10% 90%, color-mix(in oklab, var(--color-accent-2) 40%, transparent), transparent 70%),
-    var(--color-ink);
-  background-size: 140% 140%;
+    radial-gradient(50% 55% at var(--gx) var(--gy), var(--glow-1), transparent 70%),
+    radial-gradient(45% 50% at calc(100% - var(--gx)) calc(110% - var(--gy)), var(--glow-2), transparent 70%),
+    var(--color-band);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-bg { animation: drift 24s ease-in-out infinite alternate; }
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-band-fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-band-fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 80%);
 }
-@keyframes drift { to { background-position: 100% 100%; } }
+
+/* ---------- Film grain over the whole page (very subtle) ---------- */
+.grain::after {
+  content: ''; position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Split text: keep words intact (fixes "mappe/d" breaks) ---------- */
+.splitting .word { display: inline-block; white-space: nowrap; }
+.splitting .char { display: inline-block; }
+
+/* ---------- Spotlight cards: radial highlight + gradient border at the pointer ---------- */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 60%);
+}
+[data-spotlight]::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--color-accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+@media (hover: hover) { [data-spotlight]:hover::before, [data-spotlight]:hover::after { opacity: 1; } }
+
+/* ---------- Marquee ---------- */
+.marquee { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Scroll cue ---------- */
+.scroll-cue-dot { animation: cue 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes cue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+
+/* Reveal targets start visible; JS hides them only right before animating (no-JS safe). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .scroll-cue-dot { animation: none; }
+}
 
 .typed-cursor { display: none; }
+
+/* Chat panel entrance */
+@keyframes chat-in { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [class*='animate-[chat-in'] { animation: none !important; } }
+
+/* Video hero: pointer-following glows blended over the shaded video */
+.hero-glow {
+  --gx: 75%; --gy: 20%;
+  background:
+    radial-gradient(45% 50% at var(--gx) var(--gy), rgba(200, 16, 46, 0.55), transparent 70%),
+    radial-gradient(40% 45% at calc(100% - var(--gx)) calc(110% - var(--gy)), rgba(232, 160, 72, 0.45), transparent 70%);
+}
+
+/* Theme-aware logo swap */
+.logo-for-dark { display: none; }
+[data-theme='dark'] .logo-for-light { display: none; }
+[data-theme='dark'] .logo-for-dark { display: block; }
+
+/* ---------- Buttons: soft shade at rest, glow on hover ---------- */
+.btn-glow {
+  box-shadow: 0 8px 22px -10px color-mix(in oklab, var(--glow, var(--color-accent)) 75%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.22);
+  transition: box-shadow .3s ease, filter .3s ease, background-color .3s ease, color .3s ease;
+}
+.btn-glow:hover, .btn-glow:focus-visible {
+  box-shadow: 0 14px 38px -8px color-mix(in oklab, var(--glow, var(--color-accent)) 85%, transparent), 0 0 0 4px color-mix(in oklab, var(--glow, var(--color-accent)) 16%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.btn-glow-soft { box-shadow: 0 6px 18px -12px rgb(0 0 0 / 0.35); transition: box-shadow .3s ease, background-color .3s ease; }
+.btn-glow-soft:hover, .btn-glow-soft:focus-visible { box-shadow: 0 10px 30px -10px color-mix(in oklab, currentColor 35%, transparent), 0 0 0 4px color-mix(in oklab, currentColor 10%, transparent); }
+
+/* ---------- Cards float gently (staggered); hover lift uses `translate`, so no conflict ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-spotlight], [data-float] { animation: float 7s ease-in-out infinite; }
+  :nth-child(3n + 2) > [data-spotlight], [data-spotlight]:nth-child(3n + 2) { animation-delay: -2.3s; }
+  :nth-child(3n + 3) > [data-spotlight], [data-spotlight]:nth-child(3n + 3) { animation-delay: -4.6s; }
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }

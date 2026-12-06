@@ -88,7 +88,7 @@ export function CrsCalculator() {
       </form>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-(--radius-panel) border border-line bg-white p-8">
+        <div className="rounded-(--radius-panel) border border-line bg-card p-8">
           <div aria-live="polite"><ScoreDial total={result.total} max={1200} label="Estimated CRS score" /></div>
           <div className="mt-8"><Breakdown result={result} /></div>
           <div className="mt-8"><Improvements result={result} /></div>

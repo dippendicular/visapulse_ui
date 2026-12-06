@@ -1,16 +1,28 @@
 /* Design tokens (docs/02-design-system.md). Tailwind v4 @theme.
-   Colors are defaults — swap accent once client brand is final (TODO_CLIENT: brand colors). */
+   Theme-aware tokens resolve through CSS variables switched by [data-theme] on <html>.
+   TODO_CLIENT: confirm brand colors. */
 @theme {
-  --color-ink: #0b0d12;
-  --color-paper: #f7f5f0;
-  --color-accent: #c8102e;
-  --color-accent-2: #1f4fff;
-  --color-muted: #5f6570; /* darkened from #6B7280 to hold 4.5:1 on paper */
-  --color-line: #e5e3dc;
+  /* Fixed brand colors (same in both themes) */
+  --color-ink: #0b0d12;          /* fixed near-black (rarely used directly) */
+  --color-paper: #f7f5f0;        /* fixed light: chips behind the logo */
 
-  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  /* Alternating "band" sections: tinted light in light theme, deepest black in dark theme */
+  --color-band: var(--band);
+  --color-band-fg: var(--band-fg);
+  --color-footer: var(--footer);
+  --color-footer-fg: var(--footer-fg);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+
+  /* Theme-aware surfaces */
+  --color-surface: var(--surface); /* page / light-band background */
+  --color-card: var(--card);       /* cards, inputs, panels */
+  --color-fg: var(--fg);           /* body text on surface */
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-
   --text-display: clamp(40px, 7vw, 112px);
 
   --radius-input: 4px;
@@ -22,6 +34,44 @@
 
   --ease-default: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
   --ease-hero: cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+}
+
+:root,
+[data-theme='light'] {
+  /* Warm "paper & sand" palette — echoes the logo's red + navy. Contrast ratios noted vs --surface. */
+  color-scheme: light;
+  --surface: #fbf7f1;  /* warm cream page */
+  --card: #fffdf9;     /* ivory cards & inputs */
+  --band: #f2e9dc;     /* sand for alternating sections */
+  --band-fg: #1f1813;
+  --fg: #1f1813;       /* warm near-black, 16:1 */
+  --muted: #6a5f55;    /* warm grey, 5.6:1 (4.9:1 on band) */
+  --line: #e7dccc;
+  --accent: #c8102e;   /* brand red, 5.4:1 */
+  --accent-2: #1b3266; /* logo navy, 11:1 */
+  --glow-1: rgba(214, 64, 44, 0.20);  /* warm red-orange */
+  --glow-2: rgba(232, 160, 72, 0.26); /* amber */
+  --grain-opacity: 0.035;
+  --footer: #1f1813;    /* espresso base anchors the warm page */
+  --footer-fg: #f6eee3; /* 15:1 on footer */
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #0a0b0f;
+  --card: #12141a;
+  --band: #050608;
+  --band-fg: #f2f0eb;
+  --fg: #f2f0eb;
+  --muted: #9aa0ad;    /* 4.5:1+ on surface, card and band */
+  --line: #1f222a;
+  --accent: #e5354f;
+  --accent-2: #8aa4ff;
+  --glow-1: rgba(229, 53, 79, 0.28);
+  --glow-2: rgba(80, 110, 255, 0.22);
+  --grain-opacity: 0.05;
+  --footer: #0e1015;    /* a step lighter than band so the last section and footer separate */
+  --footer-fg: #e9e6df;
 }
 
 :root {

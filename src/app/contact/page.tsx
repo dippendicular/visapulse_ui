@@ -17,9 +17,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHero eyebrow="Contact" title="Talk to a licensed consultant" lead={contact.responseTime ? `We reply ${contact.responseTime}.` : 'Send us a message and we’ll get back to you.'} />
-      <Section labelledBy="options">
-        <h2 id="options" className="sr-only">Ways to reach us</h2>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <Section labelledBy="contact-options-title">
+        <h2 id="contact-options-title" className="sr-only">Ways to reach us</h2>
+        <ul data-reveal-group className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {options.map(({ label, href, Icon, external }) => (
             <li key={label}>
               <Card href={href} className="flex items-center gap-4">
@@ -30,10 +30,10 @@ export default function ContactPage() {
           ))}
         </ul>
       </Section>
-      <Section labelledBy="form-title">
+      <Section labelledBy="enquiry-title">
         <div className="grid gap-16 lg:grid-cols-[2fr_1fr]">
           <div>
-            <SectionHeading id="form-title" title="Send an enquiry" />
+            <SectionHeading id="enquiry-title" title="Send an enquiry" />
             <Suspense><LeadForm sourcePage="/contact" /></Suspense>
           </div>
           {office.address ? (

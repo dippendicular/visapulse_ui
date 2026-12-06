@@ -18,7 +18,7 @@ const schema = z.object({
 });
 type Errors = Partial<Record<keyof z.infer<typeof schema> | 'form', string>>;
 
-const field = 'mt-2 block min-h-12 w-full rounded-(--radius-input) border border-line bg-white px-4 text-ink';
+const field = 'mt-2 block min-h-12 w-full rounded-(--radius-input) border border-line bg-card px-4 text-fg';
 
 /** Native lead form: zod validation, honeypot, consent timestamp, UTM capture (docs/07). */
 export function LeadForm({ formType = 'contact', sourcePage }: { formType?: 'contact' | 'booking'; sourcePage: string }) {
@@ -76,7 +76,7 @@ export function LeadForm({ formType = 'contact', sourcePage }: { formType?: 'con
         <input name="email" type="email" autoComplete="email" required className={field} {...aria('email')} />{err('email')}
       </label>
       <label className="text-sm font-medium">Phone (with country code)
-        <input name="phone" type="tel" autoComplete="tel" placeholder="+880" className={field} {...aria('phone')} />{err('phone')}
+        <input name="phone" type="tel" autoComplete="tel" placeholder="+ country code" className={field} {...aria('phone')} />{err('phone')}
       </label>
       <label className="text-sm font-medium">Your goal
         <select name="goal" className={field} defaultValue="">

@@ -6,7 +6,7 @@ for (const path of pages) {
   test(`${path} renders with h1 and compliance line`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByTestId('compliance-line')).toContainText('Licence no.');
+    await expect(page.getByTestId('compliance-line')).toContainText('CICC');
   });
 }
 
