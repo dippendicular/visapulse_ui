@@ -7,6 +7,8 @@ export default tseslint.config(
   {
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
+      // Underscore-prefixed names are intentionally unused (stubs, compatibility params).
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }],
       'no-restricted-syntax': [
         'error',
         { selector: "JSXAttribute[name.name='href'][value.value='#']", message: 'No href="#" (CLAUDE.md rule 6).' },

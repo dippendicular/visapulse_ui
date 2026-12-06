@@ -52,17 +52,17 @@ function score(input: CrsInput, r: CrsRules) {
   // C. Skill transferability
   const t = r.transferability;
   const lang = minClb(input.firstLanguage);
-  const langIdx = lang >= 9 ? 1 : lang >= 7 ? 0 : -1;
+  const langIdx = lang >= 9 ? 1 : lang >= 7 ? 0 : null; // null = below CLB 7, no transferability points
   const eduBand = TWO_OR_MORE.includes(input.education) ? 'twoOrMore' : ONE_YEAR_PLUS.includes(input.education) ? 'oneYear' : null;
   const cdn = clamp(input.canadianWorkYears, 0, 5);
-  const cdnIdx = cdn >= 2 ? 1 : cdn >= 1 ? 0 : -1;
+  const cdnIdx = cdn >= 2 ? 1 : cdn >= 1 ? 0 : null;
   const foreign = clamp(input.foreignWorkYears, 0, 3);
   const foreignBand = foreign >= 3 ? 'threePlus' : foreign >= 1 ? 'oneToTwo' : null;
 
-  const eduLang = eduBand && langIdx >= 0 ? t.eduLang[eduBand][langIdx]! : 0;
-  const eduCdn = eduBand && cdnIdx >= 0 ? t.eduCdnWork[eduBand][cdnIdx]! : 0;
-  const forLang = foreignBand && langIdx >= 0 ? t.foreignLang[foreignBand][langIdx]! : 0;
-  const forCdn = foreignBand && cdnIdx >= 0 ? t.foreignCdnWork[foreignBand][cdnIdx]! : 0;
+  const eduLang = eduBand && langIdx !== null ? t.eduLang[eduBand][langIdx]! : 0;
+  const eduCdn = eduBand && cdnIdx !== null ? t.eduCdnWork[eduBand][cdnIdx]! : 0;
+  const forLang = foreignBand && langIdx !== null ? t.foreignLang[foreignBand][langIdx]! : 0;
+  const forCdn = foreignBand && cdnIdx !== null ? t.foreignCdnWork[foreignBand][cdnIdx]! : 0;
   const cert = input.certificateOfQualification ? (lang >= 7 ? t.certLang[1] : lang >= 5 ? t.certLang[0] : 0) : 0;
   const transfer = Math.min(Math.min(eduLang + eduCdn, t.groupCap) + Math.min(forLang + forCdn, t.groupCap) + cert, t.max);
   add('transferability', 'Skill transferability', transfer, t.max);
